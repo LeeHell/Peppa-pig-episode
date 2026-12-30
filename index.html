@@ -407,6 +407,18 @@
   body.maisy .ep-card { border:4px solid #111; box-shadow:0 5px 0 #111; }
   body.maisy .ep-badge { background:#E62E1F; border:2px solid #111; }
   body.maisy .dvd-disc { background:conic-gradient(#E62E1F 0 33%,#FFD500 0 66%,#1667D9 0); border:3px solid #111; }
+  .pick.n { background:#6B3FC9; }
+  .picks { max-width:1140px; }
+  /* 넘버블럭스: 블록 색 + 각진 모서리 */
+  body.numberblocks { --pink:#D92D20; --pink-lt:#FFE9D6; --pink-dk:#6B3FC9; --bg:#F1F8FF; --muted:#475467; --text:#101828; }
+  body.numberblocks header { background:#6B3FC9; }
+  body.numberblocks .tab-btn.active { background:#FFD43B; border-color:#FFD43B; color:#101828; }
+  body.numberblocks .ep-card { border:4px solid #D92D20; }
+  body.numberblocks .ep-card:nth-child(5n+2) { border-color:#F28C00; }
+  body.numberblocks .ep-card:nth-child(5n+3) { border-color:#F2C200; }
+  body.numberblocks .ep-card:nth-child(5n+4) { border-color:#2E9E44; }
+  body.numberblocks .ep-card:nth-child(5n) { border-color:#1C9BD6; }
+  body.numberblocks .dvd-disc { background:conic-gradient(#D92D20 25%,#F28C00 0 50%,#2E9E44 0 75%,#F2C200 0); }
 </style>
 </head>
 <body>
@@ -415,6 +427,7 @@
   <div class="picks">
     <a class="pick" href="#peppa"><img src="https://img.youtube.com/vi/QFdLgfy63cc/hqdefault.jpg" alt=""><span>🐷 페파피그</span></a>
     <a class="pick m" href="#maisy"><img src="https://img.youtube.com/vi/2qzEaxyLV_c/hqdefault.jpg" alt=""><span>🐭 메이지</span></a>
+    <a class="pick n" href="#numberblocks"><img src="https://img.youtube.com/vi/yajPLKqszFA/hqdefault.jpg" alt=""><span>🔢 넘버블럭스</span></a>
   </div>
 </div>
 <div id="show" hidden>
@@ -498,6 +511,189 @@ const maisyEpisodes = [
   {"dvd": 3, "ep": 32, "en": "Spots", "ko": "점박이 · 새 · 빨래 · 모래성", "yt": "A05sBuJNj24"},
   {"dvd": 3, "ep": 33, "en": "Puppets", "ko": "인형극 · 물고기 · 호스 물놀이 · 딸꾹질", "yt": "0nCO8oyRv0c"},
 ];
+const numberEpisodes = [
+  {"dvd": 1, "ep": 1, "en": "One", "ko": "하나", "yt": "yajPLKqszFA"},
+  {"dvd": 1, "ep": 2, "en": "Another One", "ko": "또 다른 하나", "yt": "DD9jLCIfOxo"},
+  {"dvd": 1, "ep": 3, "en": "Two", "ko": "둘", "yt": "rbtyRCfFl9Q"},
+  {"dvd": 1, "ep": 4, "en": "Three", "ko": "셋", "yt": "o1S1mZe5wqg"},
+  {"dvd": 1, "ep": 5, "en": "One, Two, Three!", "ko": "하나, 둘, 셋!", "yt": "Hj66zCFDf4w"},
+  {"dvd": 1, "ep": 6, "en": "Four", "ko": "넷", "yt": "Reras37ZRZo"},
+  {"dvd": 1, "ep": 7, "en": "Five", "ko": "다섯", "yt": "kOX_YE0PBpk"},
+  {"dvd": 1, "ep": 8, "en": "Three Little Pigs", "ko": "아기 돼지 삼형제", "yt": "A7NkxeXizIw"},
+  {"dvd": 1, "ep": 9, "en": "Off We Go!", "ko": "출발!", "yt": "te8erla0MwM"},
+  {"dvd": 1, "ep": 10, "en": "How to Count", "ko": "숫자 세는 법", "yt": "hm7u8ekL4OY"},
+  {"dvd": 1, "ep": 11, "en": "Stampolines", "ko": "도장 트램펄린", "yt": "ZstAkA0oBQk"},
+  {"dvd": 1, "ep": 12, "en": "The Whole of Me", "ko": "나의 전부", "yt": "ZF9qjIWjgoM"},
+  {"dvd": 1, "ep": 13, "en": "The Terrible Twos", "ko": "장난꾸러기 둘둘이", "yt": "0S7M4TnMqDU"},
+  {"dvd": 1, "ep": 14, "en": "Holes", "ko": "구멍", "yt": "pL6dGSC73HE"},
+  {"dvd": 1, "ep": 15, "en": "Hide and Seek", "ko": "숨바꼭질", "yt": "VVJycOrUOpU"},
+  {"dvd": 1, "ep": 16, "en": "Once Upon a Time", "ko": "", "yt": "xnHUf9zqU_U"},
+  {"dvd": 1, "ep": 17, "en": "Blockzilla", "ko": "", "yt": "Ii3E4zLEAuU"},
+  {"dvd": 1, "ep": 18, "en": "The Numberblocks Express", "ko": "", "yt": "9UxTopiIUvM"},
+  {"dvd": 1, "ep": 19, "en": "Fruit Salad", "ko": "", "yt": "NtQplzWz-uQ"},
+  {"dvd": 1, "ep": 20, "en": "Zero", "ko": "", "yt": "LtmpIjNnqsI"},
+  {"dvd": 1, "ep": 21, "en": "How Many Smoothies?", "ko": "", "yt": "HGM2aJANpu0"},
+  {"dvd": 2, "ep": 22, "en": "Six", "ko": "", "yt": "9k5jkqolXJM"},
+  {"dvd": 2, "ep": 23, "en": "Seven", "ko": "", "yt": "TcJx0jG6xjk"},
+  {"dvd": 2, "ep": 24, "en": "Eight", "ko": "", "yt": "FGQdZZn7YyI"},
+  {"dvd": 2, "ep": 25, "en": "Nine", "ko": "", "yt": "zDugrY2GzFM"},
+  {"dvd": 2, "ep": 26, "en": "Ten", "ko": "", "yt": "__out4XSxlM"},
+  {"dvd": 2, "ep": 27, "en": "Just Add One", "ko": "", "yt": "0CDfUsGo7_s"},
+  {"dvd": 2, "ep": 28, "en": "Ten Green Bottles", "ko": "", "yt": "ty5eI_ZU0UY"},
+  {"dvd": 2, "ep": 29, "en": "Counting Sheep", "ko": "", "yt": "YoQJhjO-5vg"},
+  {"dvd": 2, "ep": 30, "en": "Double Trouble", "ko": "", "yt": "5wkF6eLG8uk"},
+  {"dvd": 2, "ep": 31, "en": "The Three Threes", "ko": "", "yt": "P_ygz3__zwk"},
+  {"dvd": 2, "ep": 32, "en": "Odds and Evens", "ko": "", "yt": "9reaNpOoFO0"},
+  {"dvd": 2, "ep": 33, "en": "Fluffies", "ko": "", "yt": "jbZtfe2CT5c"},
+  {"dvd": 2, "ep": 34, "en": "Blast Off!", "ko": "", "yt": "4s4n-G6lWTs"},
+  {"dvd": 2, "ep": 35, "en": "The Two Tree", "ko": "", "yt": "F6wHFOGv05E"},
+  {"dvd": 2, "ep": 36, "en": "Numberblocks Castle", "ko": "", "yt": "fYGhFcJEeZs"},
+  {"dvd": 2, "ep": 37, "en": "Now We Are Six to Ten", "ko": "", "yt": "uAuf7o4AkeA"},
+  {"dvd": 2, "ep": 38, "en": "Numberblobs", "ko": "", "yt": "fng05gvXr9c"},
+  {"dvd": 2, "ep": 39, "en": "Building Blocks", "ko": "", "yt": "iFvpDuT6d9I"},
+  {"dvd": 2, "ep": 40, "en": "Peekaboo!", "ko": "", "yt": "AAvZQsppeLE"},
+  {"dvd": 2, "ep": 41, "en": "Hiccups", "ko": "", "yt": "yk4NteouHdI"},
+  {"dvd": 2, "ep": 42, "en": "What's The Difference?", "ko": "", "yt": "BBiEs04U7g0"},
+  {"dvd": 2, "ep": 43, "en": "Numberblock Rally", "ko": "", "yt": "rB9Xs0DR864"},
+  {"dvd": 2, "ep": 44, "en": "Five and Friends", "ko": "", "yt": "gUnU4hUqeR0"},
+  {"dvd": 2, "ep": 45, "en": "Octoblock To The Rescue!", "ko": "", "yt": "FRGaDEmb4tI"},
+  {"dvd": 2, "ep": 46, "en": "Ten Again", "ko": "", "yt": "xd4KfYY_fCs"},
+  {"dvd": 2, "ep": 47, "en": "Flatland", "ko": "", "yt": "YA9sJ1RIdu0"},
+  {"dvd": 2, "ep": 48, "en": "Pattern Palace", "ko": "", "yt": "Ev0TbEfkMCU"},
+  {"dvd": 2, "ep": 49, "en": "The Legend of Big Tum", "ko": "", "yt": "07TDOl3Won8"},
+  {"dvd": 2, "ep": 50, "en": "Mirror, Mirror", "ko": "", "yt": "D-w6zSAAlkk"},
+  {"dvd": 2, "ep": 51, "en": "The Wrong Number", "ko": "", "yt": "V13dlKqRL1E"},
+  {"dvd": 2, "ep": 52, "en": "Your Turn", "ko": "", "yt": "hnMkf3ZtFfU"},
+  {"dvd": 2, "ep": 53, "en": "Now You See Us", "ko": "", "yt": "OWgRsFw0iU0"},
+  {"dvd": 2, "ep": 54, "en": "Ten's Top Ten", "ko": "", "yt": "gVdjzgkBrXg"},
+  {"dvd": 2, "ep": 55, "en": "What's My Number?", "ko": "", "yt": "rM7u9b_nPX0"},
+  {"dvd": 2, "ep": 56, "en": "Leap Blob", "ko": "", "yt": "LQO6Ny2Zs04"},
+  {"dvd": 2, "ep": 57, "en": "Ice and Dice", "ko": "", "yt": "37tDml65-z4"},
+  {"dvd": 2, "ep": 58, "en": "Go Go Domino", "ko": "", "yt": "9euAtGF0XWw"},
+  {"dvd": 2, "ep": 59, "en": "Ten in the Bed", "ko": "", "yt": "Y5YezRbCD0Y"},
+  {"dvd": 2, "ep": 60, "en": "Painting by Numbers", "ko": "", "yt": "9I2T8zdB4ck"},
+  {"dvd": 2, "ep": 61, "en": "Can We Have Our Ball Back?", "ko": "", "yt": "9XRtKt9HjZ0"},
+  {"dvd": 2, "ep": 62, "en": "Cuboid Castle", "ko": "", "yt": "oBJbE4X8Xpo"},
+  {"dvd": 2, "ep": 63, "en": "On My Way to Numberblock Fair", "ko": "", "yt": "khhg05bpjSM"},
+  {"dvd": 2, "ep": 64, "en": "Octoblock and the Path of Justice", "ko": "", "yt": "0CObWcFLfwM"},
+  {"dvd": 2, "ep": 65, "en": "Shape Party", "ko": "", "yt": "__OFFA-wRdY"},
+  {"dvd": 2, "ep": 66, "en": "The Third Button", "ko": "", "yt": "VrTfmsIq_Rk"},
+  {"dvd": 2, "ep": 67, "en": "Capacity for Magic", "ko": "", "yt": "E_zTmPPEzQk"},
+  {"dvd": 2, "ep": 68, "en": "Odd Block Club", "ko": "", "yt": "X0N8cRagHPk"},
+  {"dvd": 2, "ep": 69, "en": "Five Makes a Wish", "ko": "", "yt": "O9mifcDmWJE"},
+  {"dvd": 2, "ep": 70, "en": "The Best House Band in Numberland", "ko": "", "yt": "LuHamTVKMFM"},
+  {"dvd": 2, "ep": 71, "en": "Number Rescue, Go!", "ko": "", "yt": "I_TUzEK3ZOU"},
+  {"dvd": 2, "ep": 72, "en": "Doubles Duets", "ko": "", "yt": "F4LK3CEV-_0"},
+  {"dvd": 2, "ep": 73, "en": "Five's Super Sorter", "ko": "", "yt": "88Tgsaw7wfE"},
+  {"dvd": 2, "ep": 74, "en": "Five's Fruit Festival", "ko": "", "yt": "G6Uw2ucr464"},
+  {"dvd": 2, "ep": 75, "en": "I'll Vote for That!", "ko": "", "yt": "Y_J4vAGH2XQ"},
+  {"dvd": 3, "ep": 77, "en": "Eleven", "ko": "", "yt": "TozH7t_cymc"},
+  {"dvd": 3, "ep": 78, "en": "Twelve", "ko": "", "yt": "TnCmfAdbWv8"},
+  {"dvd": 3, "ep": 79, "en": "The Way of the Rectangle", "ko": "", "yt": "PcCXuqmvfWM"},
+  {"dvd": 3, "ep": 80, "en": "Ride the Rays", "ko": "", "yt": "XnMPuxDtrbE"},
+  {"dvd": 3, "ep": 81, "en": "Blockstars", "ko": "", "yt": "myDRecuhRgk"},
+  {"dvd": 3, "ep": 82, "en": "Thirteen", "ko": "", "yt": "oaKd5Q9HLIQ"},
+  {"dvd": 3, "ep": 83, "en": "Fourteen", "ko": "", "yt": "2lrGQZlhWQ8"},
+  {"dvd": 3, "ep": 84, "en": "Fifteen", "ko": "", "yt": "mkm2CYsmKLA"},
+  {"dvd": 3, "ep": 85, "en": "Tween Scenes", "ko": "", "yt": "D-s8jUTJEQM"},
+  {"dvd": 3, "ep": 86, "en": "Step Squads", "ko": "", "yt": "Y4Fx3z5fAWY"},
+  {"dvd": 3, "ep": 87, "en": "Fifteen's Minute of Fame", "ko": "", "yt": "htIDl0UVTyI"},
+  {"dvd": 3, "ep": 88, "en": "On Your Head", "ko": "", "yt": "9VzObS9dKO4"},
+  {"dvd": 3, "ep": 89, "en": "Ten's Place", "ko": "", "yt": "pjdfEsqbPi0"},
+  {"dvd": 3, "ep": 90, "en": "Balancing Bridge", "ko": "", "yt": "Zk7Z7jCWun8"},
+  {"dvd": 3, "ep": 91, "en": "Sixteen", "ko": "", "yt": "01ATSHhxwCc"},
+  {"dvd": 3, "ep": 92, "en": "Square Club", "ko": "", "yt": "uIxIj_HTWKQ"},
+  {"dvd": 3, "ep": 93, "en": "Seventeen", "ko": "", "yt": "sCp3G8mfc5k"},
+  {"dvd": 3, "ep": 94, "en": "Eighteen", "ko": "", "yt": "pcjFevMr3ls"},
+  {"dvd": 3, "ep": 95, "en": "Loop the Loop", "ko": "", "yt": "cNbQohS_Rek"},
+  {"dvd": 3, "ep": 96, "en": "Nineteen", "ko": "", "yt": "uve3OfKdUrk"},
+  {"dvd": 3, "ep": 97, "en": "Twenty", "ko": "", "yt": "UCg3H-2nWAw"},
+  {"dvd": 3, "ep": 98, "en": "Tall Stories", "ko": "", "yt": "X3hp_qHntKU"},
+  {"dvd": 3, "ep": 99, "en": "Flights of Fancy", "ko": "", "yt": "PKdQ-lXP1t4"},
+  {"dvd": 3, "ep": 100, "en": "I Can Count to Twenty", "ko": "", "yt": "RGpQcce_fMg"},
+  {"dvd": 3, "ep": 101, "en": "Heist", "ko": "", "yt": "RrPFbVGmZVc"},
+  {"dvd": 3, "ep": 102, "en": "Sign of the Times", "ko": "", "yt": "THXnPIh0BO0"},
+  {"dvd": 3, "ep": 103, "en": "Fun Times Fair", "ko": "", "yt": "QwS03fGnC9w"},
+  {"dvd": 3, "ep": 104, "en": "The Lair of Shares", "ko": "", "yt": "xC278dXKJzU"},
+  {"dvd": 3, "ep": 105, "en": "Terrible Twosday", "ko": "", "yt": "ffsavp8dCzg"},
+  {"dvd": 3, "ep": 106, "en": "Divide and Drive", "ko": "", "yt": "P_ud9J7otBQ"},
+  {"dvd": 3, "ep": 107, "en": "The Many Friends of Twenty", "ko": "", "yt": "V9ZNvN7PedY"},
+  {"dvd": 3, "ep": 108, "en": "Ten Vaulting", "ko": "", "yt": "ZORpBQ5CSTo"},
+  {"dvd": 3, "ep": 109, "en": "Twoland", "ko": "", "yt": "AXU_r2WM59Q"},
+  {"dvd": 3, "ep": 110, "en": "Odd Side Story", "ko": "", "yt": "Bcu8k_8LTxY"},
+  {"dvd": 3, "ep": 111, "en": "Feeding Time", "ko": "", "yt": "Rhmsd0DDNo0"},
+  {"dvd": 3, "ep": 112, "en": "As Tall as the Sun", "ko": "", "yt": "5q3Hohwm_gM"},
+  {"dvd": 3, "ep": 113, "en": "The Pattern of Patterns", "ko": "", "yt": "v5U0XJdVw_4"},
+  {"dvd": 3, "ep": 114, "en": "Rockets and Rekenreks", "ko": "", "yt": "YRvF1HYyuyo"},
+  {"dvd": 3, "ep": 115, "en": "Five's Handy Shop", "ko": "", "yt": "wdhiMjPFmco"},
+  {"dvd": 3, "ep": 116, "en": "The Great Bug Race", "ko": "", "yt": "atGvlUlnvcU"},
+  {"dvd": 3, "ep": 117, "en": "The Big Picture", "ko": "", "yt": "fTZt5yHk630"},
+  {"dvd": 3, "ep": 118, "en": "Space Repair", "ko": "", "yt": "sgEUnHCuIZ4"},
+  {"dvd": 3, "ep": 119, "en": "Double Doors, Double Locked", "ko": "", "yt": "M3Ig3c0PGFc"},
+  {"dvd": 3, "ep": 120, "en": "The All-Knowing Nine", "ko": "", "yt": "csi2iPXqphE"},
+  {"dvd": 3, "ep": 121, "en": "Subtraction Somersaults", "ko": "", "yt": "LFY7CK0V8ak"},
+  {"dvd": 3, "ep": 122, "en": "Tenpin Tournament", "ko": "", "yt": "ZY5_H8iuNog"},
+  {"dvd": 4, "ep": 124, "en": "Twenty-One and On", "ko": "", "yt": "4oNk81e-C6k"},
+  {"dvd": 4, "ep": 125, "en": "We're Going on a Square Hunt", "ko": "", "yt": "SvHpxVvFffI"},
+  {"dvd": 4, "ep": 126, "en": "Thirty's Big Top", "ko": "", "yt": "SSDmEwK9ZOI"},
+  {"dvd": 4, "ep": 127, "en": "Land of the Giants", "ko": "", "yt": "0PqBotiDjG8"},
+  {"dvd": 4, "ep": 128, "en": "Fifty", "ko": "", "yt": "UjdzGWkK9pI"},
+  {"dvd": 4, "ep": 129, "en": "How Rectangly", "ko": "", "yt": "WYDFwDlopOY"},
+  {"dvd": 4, "ep": 130, "en": "Rectangle Racers", "ko": "", "yt": "NjlYk5262IA"},
+  {"dvd": 4, "ep": 131, "en": "The Team Factor", "ko": "", "yt": "b8qe06QXi1Q"},
+  {"dvd": 4, "ep": 132, "en": "Hidden Talents", "ko": "", "yt": "3XsXG6ynq00"},
+  {"dvd": 4, "ep": 133, "en": "Making Patterns", "ko": "", "yt": "r7emwN5bszA"},
+  {"dvd": 4, "ep": 134, "en": "Now in 3D", "ko": "", "yt": "lfAd7eFFbsI"},
+  {"dvd": 4, "ep": 135, "en": "Too Many Threes", "ko": "", "yt": "YMkghWylWkY"},
+  {"dvd": 4, "ep": 136, "en": "Club Picnic", "ko": "", "yt": "-KFdq63cVVo"},
+  {"dvd": 4, "ep": 137, "en": "Figure It Out", "ko": "", "yt": "CqNt4_hnLmg"},
+  {"dvd": 4, "ep": 138, "en": "Snow Day Doubles", "ko": "", "yt": "BdS2nD95PbM"},
+  {"dvd": 4, "ep": 139, "en": "Steps Versus Squares", "ko": "", "yt": "Z-0G5xP_aR4"},
+  {"dvd": 4, "ep": 140, "en": "Puzzle Sqaure", "ko": "", "yt": "pgDEUlQ4J2Q"},
+  {"dvd": 4, "ep": 141, "en": "Grid Unlocked", "ko": "", "yt": "5ghkoxROcso"},
+  {"dvd": 4, "ep": 142, "en": "Friendly Fours Beach Day", "ko": "", "yt": "CV_JB1_rq-4"},
+  {"dvd": 4, "ep": 143, "en": "All Star Line Up", "ko": "", "yt": "z7YqQW1vDms"},
+  {"dvd": 4, "ep": 144, "en": "Rescue Racers", "ko": "", "yt": "jxpcw90-2_E"},
+  {"dvd": 4, "ep": 145, "en": "The Rolling Sixties", "ko": "", "yt": "DDYPb77d054"},
+  {"dvd": 4, "ep": 146, "en": "Back in the Box!", "ko": "", "yt": "wTOgdSCKQwQ"},
+  {"dvd": 4, "ep": 147, "en": "The Pyramid of Puzzles", "ko": "", "yt": "cXclqZG393E"},
+  {"dvd": 4, "ep": 148, "en": "You're Five Ones and I'm Five Tens", "ko": "", "yt": "EiAh3b83ZSc"},
+  {"dvd": 4, "ep": 149, "en": "The Forest of Tens", "ko": "", "yt": "M4MakEFlZ6k"},
+  {"dvd": 5, "ep": 153, "en": "Sixty's High Score", "ko": "", "yt": "unPI3HruIWE"},
+  {"dvd": 5, "ep": 154, "en": "The Big One", "ko": "", "yt": "5fbwPTt_f4g"},
+  {"dvd": 5, "ep": 155, "en": "One Hundred", "ko": "", "yt": "eHFsbZU2xlg"},
+  {"dvd": 5, "ep": 156, "en": "One Thousand and One", "ko": "", "yt": "GQ6B7hwlJio"},
+  {"dvd": 5, "ep": 157, "en": "More to Explore", "ko": "", "yt": "geJRaOulcqU"},
+  {"dvd": 5, "ep": 158, "en": "Fun Times One Times Tables", "ko": "", "yt": "0wrG2g2RnLQ"},
+  {"dvd": 5, "ep": 159, "en": "Two Times Shoe Shop", "ko": "", "yt": "MYVeEh4ncuE"},
+  {"dvd": 5, "ep": 160, "en": "Circus of Threes", "ko": "", "yt": "O7ksWrvSn5k"},
+  {"dvd": 5, "ep": 161, "en": "Four on the Floor", "ko": "", "yt": "L8pXlMXbLBo"},
+  {"dvd": 5, "ep": 162, "en": "Sky High Fives", "ko": "", "yt": "jEC-xeM4gio"},
+  {"dvd": 5, "ep": 163, "en": "One Giant Step Squad", "ko": "", "yt": "ZoSlJaVaeDI"},
+  {"dvd": 5, "ep": 164, "en": "Square on the Moon", "ko": "", "yt": "DFXx5nVIz_w"},
+  {"dvd": 5, "ep": 165, "en": "Heroes With Zeroes", "ko": "", "yt": "mtcTEOWcPTA"},
+  {"dvd": 5, "ep": 166, "en": "What If?", "ko": "", "yt": "jrw0JCYLC_Q"},
+  {"dvd": 5, "ep": 167, "en": "100 Ways To Leave the Planet", "ko": "", "yt": "qZwzZiX8K4s"},
+  {"dvd": 5, "ep": 168, "en": "Remix The Sixes", "ko": "", "yt": "MT_byjHRC78"},
+  {"dvd": 5, "ep": 169, "en": "Grid Games Galore", "ko": "", "yt": "cG3yPK6adlY"},
+  {"dvd": 5, "ep": 170, "en": "The Rainbow Makers", "ko": "", "yt": "rinSXmlgESM"},
+  {"dvd": 5, "ep": 171, "en": "Sail The Seven Seas", "ko": "", "yt": "mkyI5Aww1GQ"},
+  {"dvd": 5, "ep": 172, "en": "We Need Another Hero", "ko": "", "yt": "mU_EDUgkCZ4"},
+  {"dvd": 5, "ep": 173, "en": "Super Eights Assemble", "ko": "", "yt": "kC5C1mx7pto"},
+  {"dvd": 5, "ep": 174, "en": "Seventy-two's Super Surprise", "ko": "", "yt": "UddOiJkh_Ao"},
+  {"dvd": 5, "ep": 175, "en": "The Magical Nines", "ko": "", "yt": "H0paRYi-Ek4"},
+  {"dvd": 5, "ep": 176, "en": "Nine's Time to Shine", "ko": "", "yt": "qbjaIN2xrx4"},
+  {"dvd": 5, "ep": 177, "en": "Space Division", "ko": "", "yt": "S5zjj8FWW04"},
+  {"dvd": 5, "ep": 178, "en": "One's Fix-It Shop", "ko": "", "yt": "OEImTjGGheE"},
+  {"dvd": 5, "ep": 179, "en": "Happy Campers", "ko": "", "yt": "HZvPSQmZkPg"},
+  {"dvd": 5, "ep": 180, "en": "The Mystery of Fraction Island", "ko": "", "yt": "UY_ao-mrSRw"},
+  {"dvd": 5, "ep": 181, "en": "Fractions are a Piece of Cake", "ko": "", "yt": "wsnJtCloGf0"},
+  {"dvd": 5, "ep": 182, "en": "Octonaughty and the Fractionator", "ko": "", "yt": "JC-YYFXol1k"},
+  {"dvd": 5, "ep": 183, "en": "All the Numbers I Can Be", "ko": "", "yt": "Qfl8M9H6wZ4"},
+  {"dvd": 5, "ep": 184, "en": "The Rings of Unity", "ko": "", "yt": "UglDhUBsj0k"},
+  {"dvd": 5, "ep": 185, "en": "The Space Signal", "ko": "", "yt": "q16nsP6Joq4"},
+  {"dvd": 6, "ep": 186, "en": "The 12 Days of Christmas", "ko": "", "yt": "mvPfSl5hG3s"},
+];
 const episodes = [
   // DVD 1
   { dvd:1, ep:1,  en:"Muddy Puddles",             ko:"진흙 튕기기",           yt:"QFdLgfy63cc" },
@@ -561,15 +757,18 @@ const episodes = [
 // Build cards
 const SHOWS = {
   peppa: { list: episodes, icon:'🐷', name:'Peppa Pig', title:'Season 1 Episodes', sub:'52편의 에피소드 · DVD 5장', label:'DVD', tab:'💿 DVD', ranges:['1–10','11–20','21–30','31–40','41–52'] },
-  maisy: { list: maisyEpisodes, icon:'🐭', name:'Maisy', title:'메이지 영상', sub:'33편 · 집에서', label:'묶음', tab:'🎈 묶음', ranges:['1–10','11–20','21–33'] }
+  maisy: { list: maisyEpisodes, icon:'🐭', name:'Maisy', title:'메이지 영상', sub:'33편 · 집에서', label:'묶음', tab:'🎈 묶음', ranges:['1–10','11–20','21–33'] },
+  numberblocks: { list: numberEpisodes, icon:'🔢', name:'Numberblocks', title:'넘버블럭스', sub:'181편 · 레벨 1–5', tabNames:["레벨 1", "레벨 2", "레벨 3", "레벨 4", "레벨 5", "스페셜"] }
 };
 let show = SHOWS.peppa;
 
 function buildGrids() {
-  document.getElementById('tabs').innerHTML = show.ranges.map((r,i) =>
-    `<button class="tab-btn ${i?'':'active'}" onclick="showDVD(${i+1}, this)">${show.tab} ${i+1} · ${r}</button>`).join('');
-  document.getElementById('main').innerHTML = show.ranges.map((r,i) =>
-    `<section class="dvd-panel ${i?'':'active'}" id="dvd-${i+1}"><div class="dvd-header"><div class="dvd-disc"></div><div><div class="dvd-title">${show.label} ${i+1}</div><div class="dvd-range">에피소드 ${r}편</div></div></div><div class="episodes-grid" id="grid-${i+1}"></div></section>`).join('');
+  const names = show.tabNames || show.ranges.map((r,i) => `${show.label} ${i+1}`);
+  const counts = names.map((_,i) => show.tabNames ? `${show.list.filter(e => e.dvd===i+1).length}편` : `에피소드 ${show.ranges[i]}편`);
+  document.getElementById('tabs').innerHTML = names.map((n,i) =>
+    `<button class="tab-btn ${i?'':'active'}" onclick="showDVD(${i+1}, this)">${show.tabNames ? '🔵 ' + n : show.tab + ' ' + (i+1) + ' · ' + show.ranges[i]}</button>`).join('');
+  document.getElementById('main').innerHTML = names.map((n,i) =>
+    `<section class="dvd-panel ${i?'':'active'}" id="dvd-${i+1}"><div class="dvd-header"><div class="dvd-disc"></div><div><div class="dvd-title">${n}</div><div class="dvd-range">${counts[i]}</div></div></div><div class="episodes-grid" id="grid-${i+1}"></div></section>`).join('');
   show.list.forEach(ep => {
     const grid = document.getElementById('grid-' + ep.dvd);
     const card = document.createElement('div');
@@ -578,7 +777,7 @@ function buildGrids() {
 
     card.innerHTML = `
       <div class="ep-thumb">
-        <img
+        <img loading="lazy"
           src="https://img.youtube.com/vi/${ep.yt}/mqdefault.jpg"
           alt="${ep.en}"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -615,6 +814,8 @@ function showDVD(num, btn) {
   document.getElementById('dvd-' + num).classList.add('active');
   btn.classList.add('active');
 }
+
+
 
 // Video modal (via YouTube IFrame Player API so we can control playback speed)
 // 재생 속도: 이 기기의 브라우저에 저장 (두 채널 공용)
@@ -729,6 +930,7 @@ function route() {
   document.getElementById('home').hidden = !!SHOWS[key];
   document.getElementById('show').hidden = !SHOWS[key];
   document.body.classList.toggle('maisy', key === 'maisy');
+  document.body.classList.toggle('numberblocks', key === 'numberblocks');
   document.title = SHOWS[key] ? SHOWS[key].name : '뭐 볼까?';
   if (!SHOWS[key]) return;
   show = SHOWS[key];
