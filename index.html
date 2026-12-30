@@ -462,7 +462,6 @@
 </div>
 
 </div>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const maisyEpisodes = [
   {"dvd": 1, "ep": 1, "en": "Puzzle", "ko": "퍼즐 · 아기 오리 · 아침밥 · 병원 놀이", "yt": "0q2JoEEXoKg"},
@@ -648,7 +647,18 @@ function onYouTubeIframeAPIReady() {
   }
 }
 
+function loadYouTubeApi() {
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = showLoadError;
+  document.head.appendChild(tag);
+}
+function showLoadError() {
+  document.getElementById('modalRate').textContent = 'YouTube 플레이어를 불러오지 못했어요. 새로고침하거나 광고 차단을 꺼 보세요.';
+}
+
 function startPlayer(ep) {
+  document.getElementById('modalRate').textContent = '';
   if (ytPlayer) {
     ytPlayer.loadVideoById(ep.yt);
     ytPlayer.setPlaybackRate(speed);
@@ -690,6 +700,7 @@ function openVideo(ep) {
     startPlayer(ep);
   } else {
     pendingEp = ep; // API script hasn't finished loading yet
+    setTimeout(() => { if (!ytApiReady) showLoadError(); }, 5000);
   }
 }
 
@@ -730,6 +741,7 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 route();
+loadYouTubeApi();
 </script>
 </body>
 </html>
