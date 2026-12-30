@@ -477,39 +477,46 @@
 </div>
 <script>
 const maisyEpisodes = [
-  {"dvd": 1, "ep": 1, "en": "Puzzle", "ko": "퍼즐 · 아기 오리 · 아침밥 · 병원 놀이", "yt": "0q2JoEEXoKg"},
-  {"dvd": 1, "ep": 2, "en": "Squeak", "ko": "삐약 소리 · 물고기 · 인형극 · 호스 물놀이", "yt": "GKm-U4Dj6AU"},
-  {"dvd": 1, "ep": 3, "en": "Bath", "ko": "목욕 · 풍선 놀이 · 안녕 찰리 · 안녕 에디", "yt": "EQgIaG2oFiQ"},
-  {"dvd": 1, "ep": 4, "en": "Feather", "ko": "깃털 · 도서관 · 놀이터 · 집 청소", "yt": "h97cNDIjNqk"},
-  {"dvd": 1, "ep": 5, "en": "Ouch", "ko": "아야 · 풍선 · 달걀 · 목욕", "yt": "jZBbVo1LacA"},
-  {"dvd": 1, "ep": 6, "en": "Guitar", "ko": "기타 · 판다 · 똑똑 · 대장 따라 하기", "yt": "6k4ZkJj7k4c"},
-  {"dvd": 1, "ep": 7, "en": "Lemonade", "ko": "레모네이드 · 똑똑 · 기타 · 배 아파요", "yt": "55sw9UDQid8"},
-  {"dvd": 1, "ep": 8, "en": "Mess", "ko": "엉망진창 · 놀이집 · 창고 · 수확", "yt": "u6MzDcJk848"},
-  {"dvd": 1, "ep": 9, "en": "Cleaning", "ko": "청소 · 놀이터 · 도서관 · 인형극", "yt": "ACpdvst-nGE"},
-  {"dvd": 1, "ep": 10, "en": "Torch", "ko": "손전등 · 농장 · 밴드 놀이 · 소풍", "yt": "s-GOceFXz9w"},
-  {"dvd": 2, "ep": 11, "en": "Wheelbarrow", "ko": "나무 심기 · 손수레 · 밴드 놀이 · 농장 · 그림자놀이 · 모두 안녕", "yt": "yAJoJ9lgzkQ"},
-  {"dvd": 2, "ep": 12, "en": "Telescope", "ko": "망원경 · 손수레 · 노 젓기 · 손전등", "yt": "xCxphJnkKE4"},
-  {"dvd": 2, "ep": 13, "en": "Hats", "ko": "모자 · 손수레 · 노 젓기 · 망원경", "yt": "bo1k9PoYgCQ"},
-  {"dvd": 2, "ep": 14, "en": "Batteries", "ko": "건전지 · 벌레 · 장보기 · 모자", "yt": "3R4y2k-HZNQ"},
-  {"dvd": 2, "ep": 15, "en": "Sneezes", "ko": "재채기 · 배 타기 · 테니스", "yt": "pZBeDTASgzE"},
-  {"dvd": 2, "ep": 16, "en": "Chocolate Cake", "ko": "초콜릿 케이크 · 빵빵 · 펭귄 · 업어 주기", "yt": "io1QnulkFP4"},
-  {"dvd": 2, "ep": 17, "en": "Bubbles", "ko": "비눗방울 · 친구 집에서 자기 · 안녕 · 캥거루", "yt": "QVLdfJJE1Mg"},
-  {"dvd": 2, "ep": 18, "en": "Wheel", "ko": "바퀴 · 산 · 비눗방울", "yt": "LqvQ354Cc8s"},
-  {"dvd": 2, "ep": 19, "en": "Doctor", "ko": "병원 놀이 · 수영 · 아기 오리 · 앗, 실수", "yt": "DjVNmfJRGS8"},
-  {"dvd": 2, "ep": 20, "en": "Hiccups", "ko": "딸꾹질 · 아침밥 · 퍼즐 · 얼음", "yt": "_JmnIOU9R5E"},
-  {"dvd": 3, "ep": 21, "en": "Tummyache", "ko": "‘배 아파요’ 이야기로 시작해요", "yt": "LlA2tIf2X98"},
-  {"dvd": 3, "ep": 22, "en": "Eggs", "ko": "달걀 · 풍선 · 레모네이드 · 목욕", "yt": "6w7EYqcelXk"},
-  {"dvd": 3, "ep": 23, "en": "Playhouse", "ko": "티 파티 · 댄스 파티 · 서커스 · 안녕 에디", "yt": "lm2wMATULPI"},
-  {"dvd": 3, "ep": 24, "en": "Shed", "ko": "창고 칠하기 · 춤추기 · 티 파티 · 서커스", "yt": "IAxPPgiOT3s"},
-  {"dvd": 3, "ep": 25, "en": "Washing", "ko": "빨래 · 박쥐 · 모래성 · 공", "yt": "LWdh8dtEWII"},
-  {"dvd": 3, "ep": 26, "en": "Boo", "ko": "집 놀이 · 수확 · 장난감 놀이 · 막대기", "yt": "OqBBXC-LVDg"},
-  {"dvd": 3, "ep": 27, "en": "Birthday", "ko": "생일 · 비 · 비행기 · 둥지", "yt": "2qzEaxyLV_c"},
-  {"dvd": 3, "ep": 28, "en": "Bedtime", "ko": "잘 자요 · 숨바꼭질 · 보트 · 토끼", "yt": "TZTIkzAMvnY"},
-  {"dvd": 3, "ep": 29, "en": "Oops", "ko": "앗, 실수 · 이글루 · 꼭꼭 숨기 · 돌고래", "yt": "YT6jHRVfEy4"},
-  {"dvd": 3, "ep": 30, "en": "Knock, Knock", "ko": "똑똑 · 판다 · 대장 따라 하기 · 바닷가", "yt": "PF_Gog_hudA"},
-  {"dvd": 3, "ep": 31, "en": "Breakfast", "ko": "아침밥 · 병원 놀이 · 아기 오리 · 수영", "yt": "_drjKaBj-Zk"},
-  {"dvd": 3, "ep": 32, "en": "Spots", "ko": "점박이 · 새 · 빨래 · 모래성", "yt": "A05sBuJNj24"},
-  {"dvd": 3, "ep": 33, "en": "Puppets", "ko": "인형극 · 물고기 · 호스 물놀이 · 딸꾹질", "yt": "0nCO8oyRv0c"},
+  {"dvd": 1, "ep": 1, "en": "Go", "ko": "달려요", "yt": "zb1oN15pLqY", "start": 0, "end": 302},
+  {"dvd": 1, "ep": 2, "en": "Tennis", "ko": "테니스", "yt": "5dVzq4mzbFo", "start": 0, "end": 315},
+  {"dvd": 1, "ep": 3, "en": "Hop", "ko": "깡충깡충", "yt": "bD_zz-Eri5s", "start": 0, "end": 305},
+  {"dvd": 1, "ep": 4, "en": "Puzzle", "ko": "퍼즐", "yt": "0q2JoEEXoKg", "start": 0, "end": 308},
+  {"dvd": 1, "ep": 5, "en": "Piggyback", "ko": "업어주기", "yt": "lTrgekCfN0g", "start": 0, "end": 308},
+  {"dvd": 1, "ep": 6, "en": "Sardines", "ko": "숨바꼭질", "yt": "MTkJoa63rn0", "start": 0, "end": 307},
+  {"dvd": 1, "ep": 7, "en": "Bounce", "ko": "통통 공놀이", "yt": "8RU-CST7dv4", "start": 0, "end": 309},
+  {"dvd": 1, "ep": 8, "en": "Follow The Leader", "ko": "대장 따라 하기", "yt": "6s5tVQFGuuk", "start": 0, "end": 300},
+  {"dvd": 1, "ep": 9, "en": "Kangaroo", "ko": "캥거루", "yt": "ZyQ2zRKSgsY", "start": 0, "end": 314},
+  {"dvd": 1, "ep": 10, "en": "Band", "ko": "음악대", "yt": "kVq1XVPi0Tg", "start": 0, "end": 307},
+  {"dvd": 2, "ep": 11, "en": "Beach", "ko": "바닷가", "yt": "iG5BaFVP5cA", "start": 0, "end": 303},
+  {"dvd": 2, "ep": 12, "en": "Hello", "ko": "안녕", "yt": "ra9ReDO4hJk", "start": 0, "end": 304},
+  {"dvd": 2, "ep": 13, "en": "Hats", "ko": "모자", "yt": "bo1k9PoYgCQ", "start": 0, "end": 307},
+  {"dvd": 2, "ep": 14, "en": "Umbrella", "ko": "우산", "yt": "zFfyUmcpVEY", "start": 0, "end": 303},
+  {"dvd": 2, "ep": 15, "en": "Oops", "ko": "아이쿠", "yt": "YT6jHRVfEy4", "start": 0, "end": 304},
+  {"dvd": 2, "ep": 16, "en": "Sky", "ko": "하늘", "yt": "aRjPeStSbZI", "start": 0, "end": 309},
+  {"dvd": 2, "ep": 17, "en": "Feather", "ko": "깃털", "yt": "_QNwq_PrJlc", "start": 0, "end": 296},
+  {"dvd": 2, "ep": 18, "en": "Sneezes", "ko": "재채기", "yt": "pZBeDTASgzE", "start": 0, "end": 321},
+  {"dvd": 2, "ep": 19, "en": "Knock Knock", "ko": "똑똑", "yt": "kisaEBRF1y4", "start": 0, "end": 302},
+  {"dvd": 2, "ep": 20, "en": "Roller skates", "ko": "롤러스케이트", "yt": "18kHMD2RoIM", "start": 0, "end": 303},
+  {"dvd": 3, "ep": 21, "en": "Penguins", "ko": "펭귄", "yt": "osHcN3tDxas", "start": 0, "end": 303},
+  {"dvd": 3, "ep": 22, "en": "Hose", "ko": "물 호스", "yt": "tHH2VpmUbmE", "start": 0, "end": 308},
+  {"dvd": 3, "ep": 23, "en": "Breakfast", "ko": "아침 식사", "yt": "_drjKaBj-Zk", "start": 0, "end": 305},
+  {"dvd": 3, "ep": 24, "en": "Bubbles", "ko": "비눗방울", "yt": "QVLdfJJE1Mg", "start": 0, "end": 307},
+  {"dvd": 3, "ep": 25, "en": "Hiccups", "ko": "딸꾹질", "yt": "_JmnIOU9R5E", "start": 0, "end": 319},
+  {"dvd": 3, "ep": 26, "en": "Swimming", "ko": "수영", "yt": "iJL5fGF4PYU", "start": 0, "end": 315},
+  {"dvd": 3, "ep": 27, "en": "Fish", "ko": "물고기", "yt": "zeTMR4wRc4E", "start": 0, "end": 305},
+  {"dvd": 3, "ep": 28, "en": "Ice", "ko": "얼음", "yt": "M1MXwJRhxtA", "start": 0, "end": 307},
+  {"dvd": 3, "ep": 29, "en": "Rowing", "ko": "노 젓기", "yt": "vIc5cEMECFw", "start": 0, "end": 305},
+  {"dvd": 3, "ep": 30, "en": "Dolphin", "ko": "돌고래", "yt": "moAoZZSWkqE", "start": 0, "end": 303},
+  {"dvd": 4, "ep": 31, "en": "Panda", "ko": "판다", "yt": "av0r4Oc9muw", "start": 0, "end": 288},
+  {"dvd": 4, "ep": 32, "en": "Torch", "ko": "손전등", "yt": "s-GOceFXz9w", "start": 0, "end": 302},
+  {"dvd": 4, "ep": 33, "en": "Library", "ko": "도서관", "yt": "hIZM_p85sLM", "start": 0, "end": 305},
+  {"dvd": 4, "ep": 34, "en": "Wheel", "ko": "바퀴", "yt": "LqvQ354Cc8s", "start": 0, "end": 288},
+  {"dvd": 4, "ep": 35, "en": "Puppets", "ko": "인형극", "yt": "Z6K3FlVhw1Y", "start": 0, "end": 305},
+  {"dvd": 4, "ep": 36, "en": "Cleaning", "ko": "청소", "yt": "c-B_PAqzSVM", "start": 0, "end": 307},
+  {"dvd": 4, "ep": 37, "en": "Doctor", "ko": "의사 선생님", "yt": "DjVNmfJRGS8", "start": 0, "end": 308},
+  {"dvd": 4, "ep": 38, "en": "Wheelbarrow", "ko": "손수레", "yt": "yAJoJ9lgzkQ", "start": 0, "end": 316},
+  {"dvd": 4, "ep": 39, "en": "Duckling", "ko": "아기 오리", "yt": "l9EYvWJUHNM", "start": 0, "end": 303},
+  {"dvd": 4, "ep": 40, "en": "Goodnight", "ko": "잘 자", "yt": "wFq8Wlx9QCQ", "start": 0, "end": 313},
 ];
 const numberEpisodes = [
   {"dvd": 1, "ep": 1, "en": "One", "ko": "하나", "yt": "yajPLKqszFA"},
@@ -757,7 +764,7 @@ const episodes = [
 // Build cards
 const SHOWS = {
   peppa: { list: episodes, icon:'🐷', name:'Peppa Pig', title:'Season 1 Episodes', sub:'52편의 에피소드 · DVD 5장', label:'DVD', tab:'💿 DVD', ranges:['1–10','11–20','21–30','31–40','41–52'] },
-  maisy: { list: maisyEpisodes, icon:'🐭', name:'Maisy', title:'메이지 영상', sub:'33편 · 집에서', label:'묶음', tab:'🎈 묶음', ranges:['1–10','11–20','21–33'] },
+  maisy: { list: maisyEpisodes, icon:'🐭', name:'Maisy', title:'메이지 영상', sub:'40편 · 한 편씩', tabNames:['Playtime','Fun in the Sun','Splash','Maisy and Panda'] },
   numberblocks: { list: numberEpisodes, icon:'🔢', name:'Numberblocks', title:'넘버블럭스', sub:'181편 · 레벨 1–5', tabNames:["레벨 1", "레벨 2", "레벨 3", "레벨 4", "레벨 5", "스페셜"] }
 };
 let show = SHOWS.peppa;
@@ -766,7 +773,7 @@ function buildGrids() {
   const names = show.tabNames || show.ranges.map((r,i) => `${show.label} ${i+1}`);
   const counts = names.map((_,i) => show.tabNames ? `${show.list.filter(e => e.dvd===i+1).length}편` : `에피소드 ${show.ranges[i]}편`);
   document.getElementById('tabs').innerHTML = names.map((n,i) =>
-    `<button class="tab-btn ${i?'':'active'}" onclick="showDVD(${i+1}, this)">${show.tabNames ? '🔵 ' + n : show.tab + ' ' + (i+1) + ' · ' + show.ranges[i]}</button>`).join('');
+    `<button class="tab-btn ${i?'':'active'}" onclick="showDVD(${i+1}, this)">${show.tabNames ? (show === SHOWS.maisy ? '🎈 ' : '🔵 ') + n : show.tab + ' ' + (i+1) + ' · ' + show.ranges[i]}</button>`).join('');
   document.getElementById('main').innerHTML = names.map((n,i) =>
     `<section class="dvd-panel ${i?'':'active'}" id="dvd-${i+1}"><div class="dvd-header"><div class="dvd-disc"></div><div><div class="dvd-title">${n}</div><div class="dvd-range">${counts[i]}</div></div></div><div class="episodes-grid" id="grid-${i+1}"></div></section>`).join('');
   show.list.forEach(ep => {
@@ -858,10 +865,29 @@ function showLoadError() {
   document.getElementById('modalRate').textContent = 'YouTube 플레이어를 불러오지 못했어요. 새로고침하거나 광고 차단을 꺼 보세요.';
 }
 
+// 구간 재생: 시작·끝이 있는 영상은 그 부분만 보여줌
+let clip = null, clipArmed = false;
+function videoRequest(ep) {
+  return ep.end ? { videoId: ep.yt, startSeconds: ep.start, endSeconds: ep.end } : { videoId: ep.yt };
+}
+// 재생 바를 움직이면 endSeconds가 풀리므로 직접 감시
+setInterval(() => {
+  if (!clip || !ytPlayer || !ytPlayer.getCurrentTime) return;
+  if (!document.getElementById('videoOverlay').classList.contains('open')) return;
+  const data = ytPlayer.getVideoData && ytPlayer.getVideoData();
+  if (data && data.video_id !== clip.yt) return;
+  const t = ytPlayer.getCurrentTime();
+  if (t < clip.end) clipArmed = true;
+  if (clipArmed && t >= clip.end) closeVideo();
+  else if (clipArmed && t < clip.start - 3) ytPlayer.seekTo(clip.start, true);
+}, 500);
+
 function startPlayer(ep) {
+  clip = ep.end ? ep : null;
+  clipArmed = false;
   document.getElementById('modalRate').textContent = '';
   if (ytPlayer) {
-    ytPlayer.loadVideoById(ep.yt);
+    ytPlayer.loadVideoById(videoRequest(ep));
     ytPlayer.setPlaybackRate(speed);
     return;
   }
@@ -872,13 +898,15 @@ function startPlayer(ep) {
     events: {
       onReady: function(e) {
         e.target.setPlaybackRate(speed);
-        e.target.playVideo();
+        if (clip) e.target.loadVideoById(videoRequest(clip));
+        else e.target.playVideo();
       },
       onPlaybackRateChange: function(e) {
         document.getElementById('modalRate').textContent = `실제 재생 속도 ${e.data}배`;
       },
       onStateChange: function(e) {
         // Some browsers reset the rate once playback actually starts, so re-apply it.
+        if (clip && clipArmed && e.data === YT.PlayerState.ENDED) { closeVideo(); return; }
         if (e.data === YT.PlayerState.PLAYING) {
           e.target.setPlaybackRate(speed);
         }
@@ -906,6 +934,8 @@ function openVideo(ep) {
 }
 
 function closeVideo() {
+  clip = null;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   const overlay = document.getElementById('videoOverlay');
   overlay.classList.remove('open');
   document.body.style.overflow = '';
