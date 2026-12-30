@@ -618,9 +618,9 @@ function showDVD(num, btn) {
 
 // Video modal (via YouTube IFrame Player API so we can control playback speed)
 // 재생 속도: 이 기기의 브라우저에 저장 (두 채널 공용)
-const MIN_SPEED = 0.5, MAX_SPEED = 1.5, STEP = 0.25;
+const MIN_SPEED = 0.5, MAX_SPEED = 1.5, STEP = 0.05;
 const fit = v => Math.min(MAX_SPEED, Math.max(MIN_SPEED, Number((Math.round(v / STEP) * STEP).toFixed(2))));
-let speed = 1;
+let speed = 0.9;
 try { const v = Number(localStorage.getItem('kidsVideoSpeed')); if (v) speed = fit(v); } catch (e) {}
 
 function openSpeed() {
