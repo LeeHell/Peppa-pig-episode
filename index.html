@@ -378,13 +378,54 @@
     .episodes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     main { padding: 20px 12px 40px; }
   }
+
+  /* 첫 화면 · 설정 */
+  #home { min-height:100vh; padding:24px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:24px; background:#A8DEFF; }
+  #home h1 { font:900 2rem 'Nunito',sans-serif; }
+  .picks { display:flex; flex-wrap:wrap; justify-content:center; gap:24px; width:100%; max-width:760px; }
+  .pick { flex:1 1 280px; max-width:360px; border:5px solid #2D1B24; border-radius:32px; overflow:hidden; background:#F45B8B; color:#fff; text-decoration:none; text-align:center; font:900 2.2rem 'Nunito',sans-serif; box-shadow:0 8px 0 #2D1B24; }
+  .pick img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+  .pick span { display:block; padding:14px; }
+  .pick.m { background:#E62E1F; }
+  .pick:active { transform:translateY(6px); box-shadow:0 2px 0 #2D1B24; }
+  [hidden] { display:none !important; }
+  .top-btns { display:flex; justify-content:space-between; margin-bottom:12px; }
+  .top-btns .tab-btn { text-decoration:none; }
+  .speed-box { background:#fff; color:#2D1B24; border-radius:20px; padding:24px; max-width:360px; width:100%; text-align:center; }
+  .speed-box div { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:16px 0; }
+  .speed-box button { font:800 1rem 'Nunito',sans-serif; padding:12px 16px; border-radius:12px; border:2px solid var(--pink); background:#fff; color:#2D1B24; cursor:pointer; }
+  .speed-box div { align-items:center; }
+  .speed-box strong { font:900 2rem 'Nunito',sans-serif; min-width:110px; }
+  .speed-box div button { width:64px; height:64px; font-size:2rem; }
+  .speed-box button:disabled { opacity:.3; }
+  .speed-box button.on { background:var(--pink); color:#fff; }
+
+  /* 메이지: 원색 + 굵은 검정 테두리 */
+  body.maisy { --pink:#E62E1F; --pink-lt:#FFF0A6; --pink-dk:#1453B8; --bg:#FFF4B8; --muted:#4A4A4A; --text:#111; }
+  body.maisy header { background:#1667D9; }
+  body.maisy .tab-btn.active { background:#FFD500; border-color:#111; color:#111; }
+  body.maisy .ep-card { border:4px solid #111; box-shadow:0 5px 0 #111; }
+  body.maisy .ep-badge { background:#E62E1F; border:2px solid #111; }
+  body.maisy .dvd-disc { background:conic-gradient(#E62E1F 0 33%,#FFD500 0 66%,#1667D9 0); border:3px solid #111; }
 </style>
 </head>
 <body>
+<div id="home">
+  <h1>뭐 볼까?</h1>
+  <div class="picks">
+    <a class="pick" href="#peppa"><img src="https://img.youtube.com/vi/QFdLgfy63cc/hqdefault.jpg" alt=""><span>🐷 페파피그</span></a>
+    <a class="pick m" href="#maisy"><img src="https://img.youtube.com/vi/2qzEaxyLV_c/hqdefault.jpg" alt=""><span>🐭 메이지</span></a>
+  </div>
+</div>
+<div id="show" hidden>
+<div class="video-overlay" id="speedOverlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="speed-box"><h3>재생 속도</h3><div id="speedBtns"></div><button onclick="document.getElementById('speedOverlay').classList.remove('open')">닫기</button></div>
+</div>
 
 <!-- HEADER -->
 <header>
   <div class="header-inner">
+    <div class="top-btns"><a class="tab-btn" href="#home">◀ 처음</a><button class="tab-btn" onclick="openSpeed()">⚙ 설정</button></div>
     <div class="logo-pill">
       <span class="logo-pig">🐷</span>
       <span class="logo-text">Peppa Pig</span>
@@ -393,78 +434,11 @@
     <p>52편의 에피소드 · DVD 5장</p>
 
     <!-- DVD TABS -->
-    <div class="tabs-bar">
-      <button class="tab-btn active" onclick="showDVD(1, this)">💿 DVD 1 · Ep 1–10</button>
-      <button class="tab-btn" onclick="showDVD(2, this)">💿 DVD 2 · Ep 11–20</button>
-      <button class="tab-btn" onclick="showDVD(3, this)">💿 DVD 3 · Ep 21–30</button>
-      <button class="tab-btn" onclick="showDVD(4, this)">💿 DVD 4 · Ep 31–40</button>
-      <button class="tab-btn" onclick="showDVD(5, this)">💿 DVD 5 · Ep 41–52</button>
-    </div>
+    <div class="tabs-bar" id="tabs"></div>
   </div>
 </header>
 
-<main>
-
-  <!-- ── DVD 1 ── -->
-  <section class="dvd-panel active" id="dvd-1">
-    <div class="dvd-header">
-      <div class="dvd-disc"></div>
-      <div>
-        <div class="dvd-title">DVD 1</div>
-        <div class="dvd-range">에피소드 1–10편</div>
-      </div>
-    </div>
-    <div class="episodes-grid" id="grid-1"></div>
-  </section>
-
-  <!-- ── DVD 2 ── -->
-  <section class="dvd-panel" id="dvd-2">
-    <div class="dvd-header">
-      <div class="dvd-disc"></div>
-      <div>
-        <div class="dvd-title">DVD 2</div>
-        <div class="dvd-range">에피소드 11–20편</div>
-      </div>
-    </div>
-    <div class="episodes-grid" id="grid-2"></div>
-  </section>
-
-  <!-- ── DVD 3 ── -->
-  <section class="dvd-panel" id="dvd-3">
-    <div class="dvd-header">
-      <div class="dvd-disc"></div>
-      <div>
-        <div class="dvd-title">DVD 3</div>
-        <div class="dvd-range">에피소드 21–30편</div>
-      </div>
-    </div>
-    <div class="episodes-grid" id="grid-3"></div>
-  </section>
-
-  <!-- ── DVD 4 ── -->
-  <section class="dvd-panel" id="dvd-4">
-    <div class="dvd-header">
-      <div class="dvd-disc"></div>
-      <div>
-        <div class="dvd-title">DVD 4</div>
-        <div class="dvd-range">에피소드 31–40편</div>
-      </div>
-    </div>
-    <div class="episodes-grid" id="grid-4"></div>
-  </section>
-
-  <!-- ── DVD 5 ── -->
-  <section class="dvd-panel" id="dvd-5">
-    <div class="dvd-header">
-      <div class="dvd-disc"></div>
-      <div>
-        <div class="dvd-title">DVD 5</div>
-        <div class="dvd-range">에피소드 41–52편</div>
-      </div>
-    </div>
-    <div class="episodes-grid" id="grid-5"></div>
-  </section>
-
+<main id="main">
 </main>
 
 <!-- VIDEO MODAL -->
@@ -481,14 +455,50 @@
       <div class="modal-meta">
         <div class="modal-ep-num" id="modalEpNum"></div>
         <div class="modal-title-en" id="modalTitleEn"></div>
-        <div class="modal-title-ko" id="modalTitleKo"></div>
+        <div class="modal-title-ko" id="modalTitleKo"></div><div class="modal-title-ko" id="modalRate"></div>
       </div>
     </div>
   </div>
 </div>
 
+</div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
+const maisyEpisodes = [
+  {"dvd": 1, "ep": 1, "en": "Puzzle", "ko": "퍼즐 · 아기 오리 · 아침밥 · 병원 놀이", "yt": "0q2JoEEXoKg"},
+  {"dvd": 1, "ep": 2, "en": "Squeak", "ko": "삐약 소리 · 물고기 · 인형극 · 호스 물놀이", "yt": "GKm-U4Dj6AU"},
+  {"dvd": 1, "ep": 3, "en": "Bath", "ko": "목욕 · 풍선 놀이 · 안녕 찰리 · 안녕 에디", "yt": "EQgIaG2oFiQ"},
+  {"dvd": 1, "ep": 4, "en": "Feather", "ko": "깃털 · 도서관 · 놀이터 · 집 청소", "yt": "h97cNDIjNqk"},
+  {"dvd": 1, "ep": 5, "en": "Ouch", "ko": "아야 · 풍선 · 달걀 · 목욕", "yt": "jZBbVo1LacA"},
+  {"dvd": 1, "ep": 6, "en": "Guitar", "ko": "기타 · 판다 · 똑똑 · 대장 따라 하기", "yt": "6k4ZkJj7k4c"},
+  {"dvd": 1, "ep": 7, "en": "Lemonade", "ko": "레모네이드 · 똑똑 · 기타 · 배 아파요", "yt": "55sw9UDQid8"},
+  {"dvd": 1, "ep": 8, "en": "Mess", "ko": "엉망진창 · 놀이집 · 창고 · 수확", "yt": "u6MzDcJk848"},
+  {"dvd": 1, "ep": 9, "en": "Cleaning", "ko": "청소 · 놀이터 · 도서관 · 인형극", "yt": "ACpdvst-nGE"},
+  {"dvd": 1, "ep": 10, "en": "Torch", "ko": "손전등 · 농장 · 밴드 놀이 · 소풍", "yt": "s-GOceFXz9w"},
+  {"dvd": 2, "ep": 11, "en": "Wheelbarrow", "ko": "나무 심기 · 손수레 · 밴드 놀이 · 농장 · 그림자놀이 · 모두 안녕", "yt": "yAJoJ9lgzkQ"},
+  {"dvd": 2, "ep": 12, "en": "Telescope", "ko": "망원경 · 손수레 · 노 젓기 · 손전등", "yt": "xCxphJnkKE4"},
+  {"dvd": 2, "ep": 13, "en": "Hats", "ko": "모자 · 손수레 · 노 젓기 · 망원경", "yt": "bo1k9PoYgCQ"},
+  {"dvd": 2, "ep": 14, "en": "Batteries", "ko": "건전지 · 벌레 · 장보기 · 모자", "yt": "3R4y2k-HZNQ"},
+  {"dvd": 2, "ep": 15, "en": "Sneezes", "ko": "재채기 · 배 타기 · 테니스", "yt": "pZBeDTASgzE"},
+  {"dvd": 2, "ep": 16, "en": "Chocolate Cake", "ko": "초콜릿 케이크 · 빵빵 · 펭귄 · 업어 주기", "yt": "io1QnulkFP4"},
+  {"dvd": 2, "ep": 17, "en": "Bubbles", "ko": "비눗방울 · 친구 집에서 자기 · 안녕 · 캥거루", "yt": "QVLdfJJE1Mg"},
+  {"dvd": 2, "ep": 18, "en": "Wheel", "ko": "바퀴 · 산 · 비눗방울", "yt": "LqvQ354Cc8s"},
+  {"dvd": 2, "ep": 19, "en": "Doctor", "ko": "병원 놀이 · 수영 · 아기 오리 · 앗, 실수", "yt": "DjVNmfJRGS8"},
+  {"dvd": 2, "ep": 20, "en": "Hiccups", "ko": "딸꾹질 · 아침밥 · 퍼즐 · 얼음", "yt": "_JmnIOU9R5E"},
+  {"dvd": 3, "ep": 21, "en": "Tummyache", "ko": "‘배 아파요’ 이야기로 시작해요", "yt": "LlA2tIf2X98"},
+  {"dvd": 3, "ep": 22, "en": "Eggs", "ko": "달걀 · 풍선 · 레모네이드 · 목욕", "yt": "6w7EYqcelXk"},
+  {"dvd": 3, "ep": 23, "en": "Playhouse", "ko": "티 파티 · 댄스 파티 · 서커스 · 안녕 에디", "yt": "lm2wMATULPI"},
+  {"dvd": 3, "ep": 24, "en": "Shed", "ko": "창고 칠하기 · 춤추기 · 티 파티 · 서커스", "yt": "IAxPPgiOT3s"},
+  {"dvd": 3, "ep": 25, "en": "Washing", "ko": "빨래 · 박쥐 · 모래성 · 공", "yt": "LWdh8dtEWII"},
+  {"dvd": 3, "ep": 26, "en": "Boo", "ko": "집 놀이 · 수확 · 장난감 놀이 · 막대기", "yt": "OqBBXC-LVDg"},
+  {"dvd": 3, "ep": 27, "en": "Birthday", "ko": "생일 · 비 · 비행기 · 둥지", "yt": "2qzEaxyLV_c"},
+  {"dvd": 3, "ep": 28, "en": "Bedtime", "ko": "잘 자요 · 숨바꼭질 · 보트 · 토끼", "yt": "TZTIkzAMvnY"},
+  {"dvd": 3, "ep": 29, "en": "Oops", "ko": "앗, 실수 · 이글루 · 꼭꼭 숨기 · 돌고래", "yt": "YT6jHRVfEy4"},
+  {"dvd": 3, "ep": 30, "en": "Knock, Knock", "ko": "똑똑 · 판다 · 대장 따라 하기 · 바닷가", "yt": "PF_Gog_hudA"},
+  {"dvd": 3, "ep": 31, "en": "Breakfast", "ko": "아침밥 · 병원 놀이 · 아기 오리 · 수영", "yt": "_drjKaBj-Zk"},
+  {"dvd": 3, "ep": 32, "en": "Spots", "ko": "점박이 · 새 · 빨래 · 모래성", "yt": "A05sBuJNj24"},
+  {"dvd": 3, "ep": 33, "en": "Puppets", "ko": "인형극 · 물고기 · 호스 물놀이 · 딸꾹질", "yt": "0nCO8oyRv0c"},
+];
 const episodes = [
   // DVD 1
   { dvd:1, ep:1,  en:"Muddy Puddles",             ko:"진흙 튕기기",           yt:"QFdLgfy63cc" },
@@ -550,8 +560,18 @@ const episodes = [
 ];
 
 // Build cards
+const SHOWS = {
+  peppa: { list: episodes, icon:'🐷', name:'Peppa Pig', title:'Season 1 Episodes', sub:'52편의 에피소드 · DVD 5장', label:'DVD', tab:'💿 DVD', ranges:['1–10','11–20','21–30','31–40','41–52'] },
+  maisy: { list: maisyEpisodes, icon:'🐭', name:'Maisy', title:'메이지 영상', sub:'33편 · 집에서', label:'묶음', tab:'🎈 묶음', ranges:['1–10','11–20','21–33'] }
+};
+let show = SHOWS.peppa;
+
 function buildGrids() {
-  episodes.forEach(ep => {
+  document.getElementById('tabs').innerHTML = show.ranges.map((r,i) =>
+    `<button class="tab-btn ${i?'':'active'}" onclick="showDVD(${i+1}, this)">${show.tab} ${i+1} · ${r}</button>`).join('');
+  document.getElementById('main').innerHTML = show.ranges.map((r,i) =>
+    `<section class="dvd-panel ${i?'':'active'}" id="dvd-${i+1}"><div class="dvd-header"><div class="dvd-disc"></div><div><div class="dvd-title">${show.label} ${i+1}</div><div class="dvd-range">에피소드 ${r}편</div></div></div><div class="episodes-grid" id="grid-${i+1}"></div></section>`).join('');
+  show.list.forEach(ep => {
     const grid = document.getElementById('grid-' + ep.dvd);
     const card = document.createElement('div');
     card.className = 'ep-card';
@@ -592,13 +612,30 @@ function buildGrids() {
 // Tab switching
 function showDVD(num, btn) {
   document.querySelectorAll('.dvd-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#tabs .tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('dvd-' + num).classList.add('active');
   btn.classList.add('active');
 }
 
 // Video modal (via YouTube IFrame Player API so we can control playback speed)
-const DEFAULT_SPEED = 0.9;
+// 재생 속도: 이 기기의 브라우저에 저장 (두 채널 공용)
+const MIN_SPEED = 0.5, MAX_SPEED = 1.5, STEP = 0.25;
+const fit = v => Math.min(MAX_SPEED, Math.max(MIN_SPEED, Number((Math.round(v / STEP) * STEP).toFixed(2))));
+let speed = 1;
+try { const v = Number(localStorage.getItem('kidsVideoSpeed')); if (v) speed = fit(v); } catch (e) {}
+
+function openSpeed() {
+  document.getElementById('speedBtns').innerHTML =
+    `<button onclick="setSpeed(speed - STEP)" ${speed<=MIN_SPEED?'disabled':''} aria-label="느리게">−</button>
+     <strong>${speed.toFixed(2)}배</strong>
+     <button onclick="setSpeed(speed + STEP)" ${speed>=MAX_SPEED?'disabled':''} aria-label="빠르게">+</button>`;
+  document.getElementById('speedOverlay').classList.add('open');
+}
+function setSpeed(v) {
+  speed = fit(v);
+  try { localStorage.setItem('kidsVideoSpeed', v); } catch (e) {}
+  openSpeed();
+}
 let ytPlayer = null;
 let ytApiReady = false;
 let pendingEp = null;
@@ -614,7 +651,7 @@ function onYouTubeIframeAPIReady() {
 function startPlayer(ep) {
   if (ytPlayer) {
     ytPlayer.loadVideoById(ep.yt);
-    ytPlayer.setPlaybackRate(DEFAULT_SPEED);
+    ytPlayer.setPlaybackRate(speed);
     return;
   }
   ytPlayer = new YT.Player('modalPlayer', {
@@ -623,13 +660,16 @@ function startPlayer(ep) {
     playerVars: { autoplay: 1, rel: 0 },
     events: {
       onReady: function(e) {
-        e.target.setPlaybackRate(DEFAULT_SPEED);
+        e.target.setPlaybackRate(speed);
         e.target.playVideo();
+      },
+      onPlaybackRateChange: function(e) {
+        document.getElementById('modalRate').textContent = `실제 재생 속도 ${e.data}배`;
       },
       onStateChange: function(e) {
         // Some browsers reset the rate once playback actually starts, so re-apply it.
         if (e.data === YT.PlayerState.PLAYING) {
-          e.target.setPlaybackRate(DEFAULT_SPEED);
+          e.target.setPlaybackRate(speed);
         }
       }
     }
@@ -639,7 +679,7 @@ function startPlayer(ep) {
 function openVideo(ep) {
   const overlay = document.getElementById('videoOverlay');
 
-  document.getElementById('modalEpNum').textContent   = `Season 1 · Episode ${ep.ep}`;
+  document.getElementById('modalEpNum').textContent   = `${show.name} · Episode ${ep.ep}`;
   document.getElementById('modalTitleEn').textContent = ep.en;
   document.getElementById('modalTitleKo').textContent = ep.ko;
 
@@ -670,7 +710,26 @@ function handleOverlayClick(e) {
 // Close on Escape key
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
 
-buildGrids();
+// 화면 전환 (뒤로 가기 버튼도 동작)
+function route() {
+  const key = location.hash.slice(1);
+  closeVideo();
+  document.getElementById('speedOverlay').classList.remove('open');
+  document.getElementById('home').hidden = !!SHOWS[key];
+  document.getElementById('show').hidden = !SHOWS[key];
+  document.body.classList.toggle('maisy', key === 'maisy');
+  document.title = SHOWS[key] ? SHOWS[key].name : '뭐 볼까?';
+  if (!SHOWS[key]) return;
+  show = SHOWS[key];
+  document.querySelector('.logo-pig').textContent = document.querySelector('.modal-pig').textContent = show.icon;
+  document.querySelector('.logo-text').textContent = show.name;
+  document.querySelector('header h1').textContent = show.title;
+  document.querySelector('header p').textContent = show.sub;
+  buildGrids();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
 </script>
 </body>
 </html>
